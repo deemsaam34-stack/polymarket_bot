@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dmassimus — Polymarket Trading Bot Roadmap</title>
+<meta name="description" content="Autonomous Polymarket prediction market trading bot. Public project roadmap.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="lang-en">
+
+<div id="progress" aria-hidden="true"></div>
+
+<button id="lang-toggle" type="button" aria-label="Toggle language between Russian and English">
+  <span data-lang="ru">RU</span><span class="sep"> | </span><span data-lang="en">EN</span>
+</button>
+
+<header class="hero">
+  <h1>Dmassimus</h1>
+  <p class="subtitle">
+    <span class="lang-en">Autonomous Polymarket prediction market trading bot</span>
+    <span class="lang-ru">Автономный торговый бот для prediction-рынков Polymarket</span>
+  </p>
+  <a href="#s01" class="cta">
+    <span class="lang-en">View Roadmap ↓</span>
+    <span class="lang-ru">Смотреть Roadmap ↓</span>
+  </a>
+</header>
+
+<main>
+
+  <section id="s01">
+    <aside class="num" aria-hidden="true">01</aside>
+    <div class="content">
+      <h2><span class="emoji">💡</span><span class="lang-en">The Idea</span><span class="lang-ru">Идея</span></h2>
+      <p class="lang-en">What we build — an autonomous trading bot that hunts small verifiable edges on Polymarket (price-feed latency, weather-market mispricings, stink-bid liquidity gaps) rather than chasing hype strategies. Shipped deliberately in small reviewable increments. Preview mode first, real money only after explicit validation gates.</p>
+      <p class="lang-ru">Что строим — автономный торговый бот на Polymarket, нацеленный на мелкие проверяемые edges (price-feed latency, weather mispricings, stink-bid liquidity) вместо хайп-стратегий. Итеративная разработка маленькими коммитами. Paper mode по умолчанию, live — только после явных validation gates.</p>
+    </div>
+  </section>
+
+  <section id="s02">
+    <aside class="num" aria-hidden="true">02</aside>
+    <div class="content">
+      <h2><span class="emoji">⚡</span><span class="lang-en">Foundation <span class="ver">(V0 + V1.0)</span></span><span class="lang-ru">Фундамент <span class="ver">(V0 + V1.0)</span></span></h2>
+      <p class="lang-en">Compliant VPS infrastructure (Ubuntu 24 + UFW + fail2ban + hardened SSH). Official Polymarket trading CLI (Bullpen 0.1.64) onboarded and authenticated. Operating constitution (CLAUDE.md) written to govern every session.</p>
+      <p class="lang-ru">Compliant VPS-инфраструктура (Ubuntu 24 + UFW + fail2ban + укреплённый SSH). Официальный Polymarket-CLI (Bullpen 0.1.64) установлен и авторизован. Написана операционная конституция (CLAUDE.md), управляющая каждой сессией.</p>
+      <span class="status status-shipped">✅ <span class="lang-en">Shipped</span><span class="lang-ru">Отгружено</span></span>
+    </div>
+  </section>
+
+  <section id="s03">
+    <aside class="num" aria-hidden="true">03</aside>
+    <div class="content">
+      <h2><span class="emoji">✅</span><span class="lang-en">Observability <span class="ver">(V1.1 + V1.2.1)</span></span><span class="lang-ru">Наблюдаемость <span class="ver">(V1.1 + V1.2.1)</span></span></h2>
+      <p class="lang-en">Market Scanner — polls Polymarket Gamma API with Zod-validated schema, filters SOL-15m markets, writes JSONL logs. RTDS Feed Subscriber — WebSocket to Polymarket's real-time data service, parallel Binance + Chainlink price streams for BTC &amp; SOL. Live smoke test captured 120 ticks / 60s with 60:1 Binance:Chainlink cadence ratio — empirically confirming H1 edge-window mechanism.</p>
+      <p class="lang-ru">Market Scanner — опрос Polymarket Gamma API со схемой на Zod, фильтр SOL-15m рынков, запись в JSONL. RTDS Feed Subscriber — WebSocket к real-time сервису Polymarket, параллельные потоки Binance + Chainlink цен для BTC и SOL. Live smoke test захватил 120 tick'ов за 60 секунд, соотношение cadence Binance:Chainlink = 60:1 — эмпирическое подтверждение edge-window для H1.</p>
+      <span class="status status-shipped">✅ <span class="lang-en">Shipped</span><span class="lang-ru">Отгружено</span></span>
+    </div>
+  </section>
+
+  <section id="s04">
+    <aside class="num" aria-hidden="true">04</aside>
+    <div class="content">
+      <h2><span class="emoji">🎯</span><span class="lang-en">Lag Detection <span class="ver">(V1.2.2 — Next Up)</span></span><span class="lang-ru">Детекция лага <span class="ver">(V1.2.2 — Next Up)</span></span></h2>
+      <p class="lang-en">In-memory price state tracker. Detect Binance–Chainlink divergence above threshold. Emit paper-trade signals. Collect 50 signals to validate H1 hypothesis — kill if win rate &lt;75%, promote to live if ≥80%.</p>
+      <p class="lang-ru">In-memory трекер ценового состояния. Детектирование расхождения Binance–Chainlink выше порога. Генерация paper-trade сигналов. Сбор 50 сигналов для валидации H1 — kill если win rate &lt;75%, promote в live если ≥80%.</p>
+      <span class="status status-wip">🟡 <span class="lang-en">In Progress</span><span class="lang-ru">В процессе</span></span>
+    </div>
+  </section>
+
+  <section id="s05">
+    <aside class="num" aria-hidden="true">05</aside>
+    <div class="content">
+      <h2><span class="emoji">🧩</span><span class="lang-en">Risk Manager <span class="ver">(V1.3)</span></span><span class="lang-ru">Риск-менеджер <span class="ver">(V1.3)</span></span></h2>
+      <p class="lang-en">Position cap, daily budget cap, loss-streak circuit breaker, ADX+Bollinger regime filter, kill switch. Final gate before any order leaves the system. Mandatory for any live module per operating constitution.</p>
+      <p class="lang-ru">Position cap, daily budget cap, loss-streak circuit breaker, ADX+Bollinger regime filter, kill switch. Последний gate перед любым ордером. Обязателен для любого live-модуля согласно конституции.</p>
+      <span class="status status-planned">📋 <span class="lang-en">Planned</span><span class="lang-ru">Запланировано</span></span>
+    </div>
+  </section>
+
+  <section id="s06">
+    <aside class="num" aria-hidden="true">06</aside>
+    <div class="content">
+      <h2><span class="emoji">🚀</span><span class="lang-en">Live Execution <span class="ver">(V1.4)</span></span><span class="lang-ru">Live-исполнение <span class="ver">(V1.4)</span></span></h2>
+      <p class="lang-en">Executor wrapping Bullpen CLI. Order placement with retry + exponential backoff + idempotency keys. Auto-redeem on resolved markets. First live trade only after H1 validation gate cleared + three circuit breakers tested.</p>
+      <p class="lang-ru">Executor обёрткой вокруг Bullpen CLI. Размещение ордеров с retry + exponential backoff + idempotency keys. Auto-redeem на резолвнутых рынках. Первый live-трейд только после прохождения H1 validation gate и тестирования трёх circuit breakers.</p>
+      <span class="status status-planned">📋 <span class="lang-en">Planned</span><span class="lang-ru">Запланировано</span></span>
+    </div>
+  </section>
+
+  <section id="s07">
+    <aside class="num" aria-hidden="true">07</aside>
+    <div class="content">
+      <h2><span class="emoji">💰</span><span class="lang-en">Scale <span class="ver">(V2+)</span></span><span class="lang-ru">Масштабирование <span class="ver">(V2+)</span></span></h2>
+      <p class="lang-en">Multi-strategy portfolio — weather markets (ECMWF+GFS+Icon consensus), mention markets, stink-bid liquidity sniping. Monitor Agent ("Max") with Telegram alerts. Local dashboard on 127.0.0.1:3000 (PnL, positions, budget, breaker state).</p>
+      <p class="lang-ru">Multi-strategy портфель — weather-рынки (консенсус ECMWF+GFS+Icon), mention-рынки, stink-bid снайпинг. Monitor Agent ("Max") с Telegram-алертами. Локальный дашборд на 127.0.0.1:3000 (PnL, позиции, бюджет, состояние breakers).</p>
+      <span class="status status-future">🔮 <span class="lang-en">Future</span><span class="lang-ru">Будущее</span></span>
+    </div>
+  </section>
+
+  <section id="s08">
+    <aside class="num" aria-hidden="true">08</aside>
+    <div class="content">
+      <h2><span class="emoji">🛡️</span><span class="lang-en">Operating Principles</span><span class="lang-ru">Операционные принципы</span></h2>
+      <ul class="pillars lang-en">
+        <li><strong>Ask until clarity</strong> — never silently pick defaults</li>
+        <li><strong>Secrets are radioactive</strong> — .env + scans pre-every-commit</li>
+        <li><strong>Preview mode by default</strong> — live only after explicit gate</li>
+        <li><strong>Circuit breakers mandatory</strong> — no live module without all three</li>
+        <li><strong>Small reviewable changes</strong> — prefer many tiny commits over one rewrite</li>
+      </ul>
+      <ul class="pillars lang-ru">
+        <li><strong>Уточняй до ясности</strong> — никаких «разумных defaults» по-тихому</li>
+        <li><strong>Секреты радиоактивны</strong> — .env + скан перед каждым коммитом</li>
+        <li><strong>Preview-режим по умолчанию</strong> — live только после явного gate</li>
+        <li><strong>Circuit breakers обязательны</strong> — нет live-модуля без всех трёх</li>
+        <li><strong>Маленькие ревьюемые изменения</strong> — много tiny commits лучше одного рефактора</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s09">
+    <aside class="num" aria-hidden="true">09</aside>
+    <div class="content">
+      <h2><span class="emoji">📊</span><span class="lang-en">By the Numbers</span><span class="lang-ru">В цифрах</span></h2>
+      <dl class="numbers">
+        <div class="row">
+          <dt class="label"><span class="lang-en">Commits shipped</span><span class="lang-ru">Коммитов отгружено</span></dt>
+          <dd class="value">11</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">Unit tests passing</span><span class="lang-ru">Unit-тестов проходит</span></dt>
+          <dd class="value">26 / 26</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">TypeScript files</span><span class="lang-ru">TypeScript-файлов</span></dt>
+          <dd class="value">~7 src/ + 3 tests/</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">Lines of production code</span><span class="lang-ru">Строк продакшн-кода</span></dt>
+          <dd class="value">~400</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">Runtime dependencies</span><span class="lang-ru">Runtime-зависимости</span></dt>
+          <dd class="value">2 (rtds-client, zod)</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">Current version</span><span class="lang-ru">Текущая версия</span></dt>
+          <dd class="value">V1.2.1</dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">Repo</span><span class="lang-ru">Репозиторий</span></dt>
+          <dd class="value"><a href="https://github.com/deemsaam34-stack/dmassimus">github.com/deemsaam34-stack/dmassimus</a></dd>
+        </div>
+        <div class="row">
+          <dt class="label"><span class="lang-en">License</span><span class="lang-ru">Лицензия</span></dt>
+          <dd class="value"><span class="lang-en">not yet specified</span><span class="lang-ru">пока не указана</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="tech">Built with TypeScript · Node.js 22 · Zod · Vitest · Polymarket RTDS SDK · Bullpen CLI</p>
+  <p><a href="https://github.com/deemsaam34-stack/dmassimus">
+    <span class="lang-en">View source on GitHub →</span>
+    <span class="lang-ru">Исходники на GitHub →</span>
+  </a></p>
+  <p class="copyright">
+    <span class="lang-en">© 2026 Dmassimus. Public project, anonymous operator.</span>
+    <span class="lang-ru">© 2026 Dmassimus. Публичный проект, анонимный оператор.</span>
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
